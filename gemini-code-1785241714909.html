@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Benjamin Nortey | Portfolio</title>
+  <style>
+    /* Global Styles */
+    :root {
+      --bg-color: #0f172a;
+      --card-bg: #1e293b;
+      --text-main: #f8fafc;
+      --text-sub: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    header {
+      max-width: 1100px;
+      margin: 0 auto 3rem auto;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      color: var(--text-main);
+    }
+
+    header p {
+      color: var(--text-sub);
+      font-size: 1.1rem;
+      margin-top: 0.5rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid #334155;
+      padding-bottom: 0.5rem;
+    }
+
+    /* Portfolio Grid */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    /* Project Card */
+    .project-card {
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    }
+
+    .preview-container {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .preview-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .preview-container:hover img {
+      transform: scale(1.05);
+    }
+
+    .preview-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(0, 0, 0, 0.75);
+      color: var(--accent);
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      border-radius: 20px;
+      backdrop-filter: blur(4px);
+    }
+
+    .card-content {
+      padding: 1.5rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-content h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-content p {
+      color: var(--text-sub);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .view-btn {
+      align-self: start;
+      background-color: var(--accent);
+      color: #0f172a;
+      border: none;
+      padding: 0.5rem 1rem;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .view-btn:hover {
+      background-color: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    /* Lightbox Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.9);
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .modal-content-wrapper {
+      position: relative;
+      max-width: 90%;
+      max-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-img {
+      max-width: 100%;
+      max-height: 80vh;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 35px;
+      color: #fff;
+      font-size: 40px;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    .nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      color: white;
+      font-size: 3rem;
+      font-weight: bold;
+      padding: 10px 15px;
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 50%;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.2s ease;
+      z-index: 1001;
+    }
+
+    .nav-arrow:hover {
+      background: rgba(56, 189, 248, 0.8);
+    }
+
+    .prev-arrow { left: -70px; }
+    .next-arrow { right: -70px; }
+
+    .caption {
+      color: var(--text-sub);
+      margin-top: 15px;
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .prev-arrow { left: 10px; }
+      .next-arrow { right: 10px; }
+      .close-btn { top: 10px; right: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Benjamin Nortey</h1>
+    <p>Graphic Designer & 3D Artist | Selected Work Portfolio</p>
+  </header>
+
+  <div class="container">
+    <h2 class="section-title">Featured Projects</h2>
+    
+    <div class="portfolio-grid">
+
+      <!-- 1. Al Shuhooh (From PDF) -->
+      <div class="project-card">
+        <div class="preview-container" onclick="openGallery('al-shuhooh', 0)">
+          <img src="images/Film/H Movie Poster 5.png" alt="Al Shuhooh Preview">
+          <span class="preview-badge">Preview (+ Gallery)</span>
+        </div>
+        <div class="card-content">
+          <div>
+            <h3>Al Shuhooh: Guardians of the Mountain (Group Work)</h3>
+            <p>Film posters and opening sequence designs exploring rich cultural traditions.</p>
+          </div>
+          <button class="view-btn" onclick="openGallery('al-shuhooh', 0)">View Work</button>
+        </div>
+      </div>
+
+      <!-- 2. Packaging The Future -->
+      <div class="project-card">
+        <div class="preview-container" onclick="openGallery('packaging-future', 0)">
+          <img src="images/packade/Package Design-04.jpg" alt="Packaging The Future Preview">
+          <span class="preview-badge">Preview (+ Gallery)</span>
+        </div>
+        <div class="card-content">
+          <div>
+            <h3>Packaging The Future</h3>
+            <p>Sustainable design concepts and branding mockups for modern packaging.</p>
+          </div>
+          <button class="view-btn" onclick="openGallery('packaging-future', 0)">View Work</button>
+        </div>
+      </div>
+
+      <!-- 3. EduTab -->
+      <div class="project-card">
+        <div class="preview-container" onclick="openGallery('edutab', 0)">
+          <img src="images/EdoTap/new web.png" alt="EduTab Preview">
+          <span class="preview-badge">Preview (+ Gallery)</span>
+        </div>
+        <div class="card-content">
+          <div>
+            <h3>EduTab</h3>
+            <p>Educational tablet UI/UX interface and digital design systems.</p>
+          </div>
+          <button class="view-btn" onclick="openGallery('edutab', 0)">View Work</button>
+        </div>
+      </div>
+
+      <!-- 4. The Souq -->
+      <div class="project-card">
+        <div class="preview-container" onclick="openGallery('the-souq', 0)">
+          <img src="images/The souq/Sou.png" alt="The Souq Preview">
+          <span class="preview-badge">Preview (+ Gallery)</span>
+        </div>
+        <div class="card-content">
+          <div>
+            <h3>The Souq</h3>
+            <p>Branding, visual identity, and modern digital marketplace collateral.</p>
+          </div>
+          <button class="view-btn" onclick="openGallery('the-souq', 0)">View Work</button>
+        </div>
+      </div>
+
+      <!-- 5. Loved By Grandma -->
+      <div class="project-card">
+        <div class="preview-container" onclick="openGallery('loved-by-grandma', 0)">
+          <img src="images/Grandma/Board 1.png" alt="Loved By Grandma Preview">
+          <span class="preview-badge">Preview (+ Gallery)</span>
+        </div>
+        <div class="card-content">
+          <div>
+            <h3>Loved By Grandma (Group Work)</h3>
+            <p>Collaborative branding, packaging, and visual marketing campaign.</p>
+          </div>
+          <button class="view-btn" onclick="openGallery('loved-by-grandma', 0)">View Work</button>
+        </div>
+      </div>
+
+      <!-- 6. Ananse's Web -->
+      <div class="project-card">
+        <div class="preview-container" onclick="openGallery('ananses-web', 0)">
+          <img src="images/Ananse/Artboard 1@4x.png" alt="Ananse's Web Preview">
+          <span class="preview-badge">Preview (+ Gallery)</span>
+        </div>
+        <div class="card-content">
+          <div>
+            <h3>Ananse's Web</h3>
+            <p>Puzzle-strategy game design, game UI/UX, and character art assets.</p>
+          </div>
+          <button class="view-btn" onclick="openGallery('ananses-web', 0)">View Work</button>
+        </div>
+      </div>
+
+      <!-- 7. 3D Character Models (From PDF) -->
+      <div class="project-card">
+        <div class="preview-container" onclick="openGallery('3d-characters', 0)">
+          <img src="images/3D cha/Diana.png" alt="3D Characters Preview">
+          <span class="preview-badge">Preview (+ Gallery)</span>
+        </div>
+        <div class="card-content">
+          <div>
+            <h3>3D Character Models</h3>
+            <p>Blender 3D character design, rigging, and texturing gallery.</p>
+          </div>
+          <button class="view-btn" onclick="openGallery('3d-characters', 0)">View Work</button>
+        </div>
+      </div>
+
+      <!-- 8. Honeycomb Hideaway (From PDF) -->
+      <div class="project-card">
+        <div class="preview-container" onclick="openGallery('honeycomb', 0)">
+          <img src="images/Honeycomb Hideaway/Honeycomb Hideaway Emblems.png" alt="Honeycomb Hideaway Preview">
+          <span class="preview-badge">Preview (+ Gallery)</span>
+        </div>
+        <div class="card-content">
+          <div>
+            <h3>Honeycomb Hideaway</h3>
+            <p>Café identity, logo design, typography, and product mockups.</p>
+          </div>
+          <button class="view-btn" onclick="openGallery('honeycomb', 0)">View Work</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Lightbox Modal Container -->
+  <div id="lightbox" class="modal">
+    <span class="close-btn" onclick="closeGallery()">&times;</span>
+    <div class="modal-content-wrapper">
+      <span class="nav-arrow prev-arrow" onclick="changeImage(-1)">&#10094;</span>
+      <img id="modal-img" class="modal-img" src="" alt="Full size preview">
+      <span class="nav-arrow next-arrow" onclick="changeImage(1)">&#10095;</span>
+    </div>
+    <div id="caption" class="caption"></div>
+  </div>
+
+  <script>
+    // Gallery Data Structure
+    const galleries = {
+      'al-shuhooh': [
+        'images/Film/A2 Poster 1.png',
+        'images/Film/A2 Poster 2.png',
+        'images/Film/H Movie Poster 1.png',
+        'images/Film/H Movie Poster 5.png',
+        'images/Film/Post 2.png',
+        'images/Film/Post 4.png',
+        'images/Film/Post 5.png'
+      ],
+      'packaging-future': [
+        'images/packade/Package Design-04.jpg',
+        'images/packade/Package Design-05.jpg'
+      ],
+      'edutab': [
+        'images/EdoTap/b.jpg',
+        'images/EdoTap/b3.jpg',
+        'images/EdoTap/b9.jpg',
+        'images/EdoTap/new app.png',
+        'images/EdoTap/new web.png',
+        'images/EdoTap/smartphone.png'
+      ],
+      'the-souq': [
+        'images/The souq/Sou.png',
+        'images/The souq/pos.jpg',
+        'images/The souq/Asset 3@4xfff.png',
+        'images/The souq/Asset 4@4xfff.png'
+      ],
+      'loved-by-grandma': [
+        'images/Grandma/Board 1.png',
+        'images/Grandma/Board 2.png',
+        'images/Grandma/mockup 2.png',
+        'images/Grandma/mockup 3.png',
+        'images/Grandma/mockup 4.png',
+        'images/Grandma/WhatsApp Image 2026-04-22 at 5.38.47 PM.jpeg'
+      ],
+      'ananses-web': [
+        'images/Ananse/Artboard 1@4x.png',
+        'images/Ananse/Artboard 2@4x.png',
+        'images/Ananse/Artboard 3@4x.png',
+        'images/Ananse/Artboard 4@4x.png',
+        'images/Ananse/Artboard 5@4x.png',
+        'images/Ananse/Artboard 6@4x.png',
+        'images/Ananse/Artboard 7@4x.png',
+        'images/Ananse/Artboard 8@4x.png',
+        'images/Ananse/Artboard 9@4x.png',
+        'images/Ananse/Artboard 10@4x.png',
+        'images/Ananse/Artboard 11@4x.png',
+        'images/Ananse/Artboard 12@4x.png',
+        'images/Ananse/Artboard 13@4x.png',
+        'images/Ananse/Artboard 14@4x.png',
+        'images/Ananse/Artboard 15@4x.png',
+        'images/Ananse/Artboard 16@4x.png',
+        'images/Ananse/Artboard 17@4x.png',
+        'images/Ananse/Artboard 18@4x.png',
+        'images/Ananse/Artboard 19@4x.png',
+        'images/Ananse/Artboard 20@4x.png',
+        'images/Ananse/Asset 5@4x.png',
+        'images/Ananse/Asset 7@4xfff.png'
+      ],
+      '3d-characters': [
+        'images/3D cha/Diana.png',
+        'images/3D cha/Diana room1.png',
+        'images/3D cha/Cute nice4.png',
+        'images/3D cha/Cute nice5.png',
+        'images/3D cha/Cute nice6.png',
+        'images/3D cha/hideing11.jpg',
+        'images/3D cha/hideing21.jpg',
+        'images/3D cha/J.png'
+      ],
+      'honeycomb': [
+        'images/Honeycomb Hideaway/Honeycomb Hideaway Emblems.png',
+        'images/Honeycomb Hideaway/Business_Card_PSD_Template.jpg',
+        'images/Honeycomb Hideaway/Emblems 2.png',
+        'images/Honeycomb Hideaway/Emblems.png',
+        'images/Honeycomb Hideaway/Round_Sticker.jpg',
+        'images/Honeycomb Hideaway/Wordmark.png',
+        'images/Honeycomb Hideaway/136.jpg',
+        'images/Honeycomb Hideaway/278.jpg',
+        'images/Honeycomb Hideaway/598.jpg',
+        'images/Honeycomb Hideaway/80.jpg'
+      ]
+    };
+
+    let currentGalleryKey = '';
+    let currentImageIndex = 0;
+
+    function openGallery(key, index) {
+      currentGalleryKey = key;
+      currentImageIndex = index;
+      updateModalImage();
+      document.getElementById('lightbox').style.display = 'flex';
+    }
+
+    function closeGallery() {
+      document.getElementById('lightbox').style.display = 'none';
+    }
+
+    function changeImage(direction) {
+      const gallery = galleries[currentGalleryKey];
+      currentImageIndex += direction;
+
+      if (currentImageIndex >= gallery.length) {
+        currentImageIndex = 0; // Loop back to start
+      } else if (currentImageIndex < 0) {
+        currentImageIndex = gallery.length - 1; // Loop back to end
+      }
+
+      updateModalImage();
+    }
+
+    function updateModalImage() {
+      const gallery = galleries[currentGalleryKey];
+      const imgElem = document.getElementById('modal-img');
+      const captionElem = document.getElementById('caption');
+      
+      imgElem.src = gallery[currentImageIndex];
+      captionElem.innerText = `Image ${currentImageIndex + 1} of ${gallery.length}`;
+    }
+
+    // Keyboard support (Escape to close, Left/Right arrows to navigate)
+    document.addEventListener('keydown', function(e) {
+      const modal = document.getElementById('lightbox');
+      if (modal.style.display === 'flex') {
+        if (e.key === 'Escape') closeGallery();
+        if (e.key === 'ArrowLeft') changeImage(-1);
+        if (e.key === 'ArrowRight') changeImage(1);
+      }
+    });
+  </script>
+</body>
+</html>
